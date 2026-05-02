@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presence Mirror | Nonverbal Presentation Coach</title>
+  <meta name="description" content="A static MVP app that helps people rehearse presentations, record themselves, and receive body-language and voice-presence coaching." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Presence Mirror home">
+      <span class="brand-mark">PM</span>
+      <span>
+        <strong>Presence Mirror</strong>
+        <small>Nonverbal Presentation Coach</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#coach">Coach</a>
+      <a href="#mirror">Mirror App</a>
+      <a href="#report">Report</a>
+      <a href="#guide">Guide</a>
+      <a href="#practice">Practice Plan</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">Practice before the room sees you</p>
+        <h1>Record your presentation. Mirror your body language. Train a calmer, more professional presence.</h1>
+        <p class="hero-text">
+          Presence Mirror is an MVP for students, founders, and speakers who want to rehearse how they look and sound before presenting. It records your practice speech, reflects voice and posture cues, and gives coaching for signals that may read as nervousness, sadness, confusion, or low confidence.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#mirror">Start rehearsal</a>
+          <a class="button secondary" href="#guide">Read the guide</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Example coaching report">
+        <div class="phone-frame">
+          <div class="mini-camera"></div>
+          <div class="hero-live-preview" aria-label="Live camera preview card">
+            <video id="heroLiveVideo" autoplay playsinline muted></video>
+            <div class="hero-live-placeholder" id="heroLivePlaceholder">
+              Enable camera to mirror yourself here too.
+            </div>
+          </div>
+          <div class="signal-card calm">
+            <span>Professional presence</span>
+            <strong>78%</strong>
+            <small>Steady posture, clear pace, open gestures</small>
+          </div>
+          <div class="signal-card warning">
+            <span>Anxiety visibility</span>
+            <strong>Medium</strong>
+            <small>Raised shoulders + fast opening pace</small>
+          </div>
+          <div class="signal-row">
+            <span>Distress-like tension</span>
+            <b>42%</b>
+          </div>
+          <div class="signal-row">
+            <span>Confusion signals</span>
+            <b>31%</b>
+          </div>
+          <div class="signal-row">
+            <span>Low-energy/sadness cues</span>
+            <b>24%</b>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section soft" id="coach">
+      <div class="section-heading">
+        <p class="eyebrow">What the app coaches</p>
+        <h2>It does not judge your feelings. It coaches what your audience might perceive.</h2>
+        <p>
+          Feeling nervous is normal. The goal is not to erase anxiety. The goal is to reduce visible cues that can distract from your message: rushed pacing, collapsed posture, frozen hands, downward gaze, filler-heavy transitions, and low vocal energy.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon">01</span>
+          <h3>Body-language mirror</h3>
+          <p>Watch your recorded practice and review posture, gesture openness, eye-line, facial tension, and how often your body closes off.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">02</span>
+          <h3>Voice-presence signals</h3>
+          <p>The browser tracks basic audio energy, silence, and consistency during recording to estimate whether you may sound rushed, flat, hesitant, or steady.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">03</span>
+          <h3>Perception report</h3>
+          <p>Get a coaching report for presence, distress-like tension, low-energy/sadness cues, confusion cues, and next rehearsal priorities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="mirror">
+      <div class="section-heading inline-heading">
+        <div>
+          <p class="eyebrow">Mirror App MVP</p>
+          <h2>Record a short practice run.</h2>
+          <p>Give camera and microphone permission, record 30-90 seconds, then review your playback and coaching report.</p>
+        </div>
+        <div class="status-pill" id="permissionStatus">Camera not started</div>
+      </div>
+
+      <div class="app-grid">
+        <div class="studio-card">
+          <div class="video-shell">
+            <video id="liveVideo" autoplay playsinline muted></video>
+            <video id="playbackVideo" controls playsinline hidden></video>
+            <div class="video-placeholder" id="videoPlaceholder">
+              <strong>Your rehearsal mirror appears here</strong>
+              <span>Use a laptop camera, stand or sit tall, and keep your upper body visible.</span>
+            </div>
+            <div class="recording-badge" id="recordingBadge" hidden>Recording</div>
+          </div>
+
+          <div class="studio-controls">
+            <button class="button primary" id="startCameraBtn" type="button">Enable camera</button>
+            <button class="button danger" id="startRecordBtn" type="button" disabled>Start recording</button>
+            <button class="button secondary" id="stopRecordBtn" type="button" disabled>Stop</button>
+          </div>
+
+          <div class="meter-card" aria-label="Live voice meter">
+            <div class="meter-label">
+              <span>Voice energy</span>
+              <strong id="voiceEnergyLabel">Waiting</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="voiceMeter"></div></div>
+            <small>Tip: aim for controlled energy, not shouting. Professional does not mean robotic. Sadly.</small>
+          </div>
+        </div>
+
+        <form class="review-card" id="reviewForm">
+          <div class="side-preview-card" aria-label="Live side mirror preview">
+            <video id="sideLiveVideo" autoplay playsinline muted></video>
+            <div class="side-preview-placeholder" id="sidePreviewPlaceholder">
+              <strong>Side mirror preview</strong>
+              <span>Click Enable camera and this box will show you too.</span>
+            </div>
+          </div>
+
+          <h3>After recording, check what you noticed</h3>
+          <p class="muted">This MVP combines simple audio signals with your self-review. Later versions could add real computer vision, but this static site keeps everything private in your browser.</p>
+
+          <label class="range-label">
+            <span>How prepared did you feel?</span>
+            <input type="range" id="preparedRange" min="0" max="100" value="55" />
+          </label>
+
+          <label class="range-label">
+            <span>How anxious did you feel?</span>
+            <input type="range" id="anxietyRange" min="0" max="100" value="45" />
+          </label>
+
+          <div class="checklist compact-list">
+            <label><input type="checkbox" value="shoulders" /> Shoulders looked raised or tight</label>
+            <label><input type="checkbox" value="closed" /> Arms/hands looked closed or locked</label>
+            <label><input type="checkbox" value="gaze" /> I looked down or away too often</label>
+            <label><input type="checkbox" value="filler" /> I used filler words or restarted sentences</label>
+            <label><input type="checkbox" value="flat" /> My voice sounded flat or low-energy</label>
+            <label><input type="checkbox" value="confused" /> My explanation looked uncertain or unclear</label>
+          </div>
+
+          <button class="button primary full" type="button" id="generateReportBtn">Generate mirror report</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section soft" id="report">
+      <div class="section-heading inline-heading">
+        <div>
+          <p class="eyebrow">Mirror Report</p>
+          <h2>Your coaching output</h2>
+        </div>
+        <button class="button secondary" type="button" id="resetReportBtn">Reset report</button>
+      </div>
+
+      <div class="report-grid">
+        <article class="score-card primary-score">
+          <span>Professional presence</span>
+          <strong id="presenceScore">--</strong>
+          <p id="presenceSummary">Record a rehearsal to generate your presence score.</p>
+        </article>
+        <article class="score-card">
+          <span>Distress-like tension</span>
+          <strong id="distressScore">--</strong>
+          <p>Signals that may read as nervousness, physical tension, or pressure.</p>
+        </article>
+        <article class="score-card">
+          <span>Sadness / low-energy cues</span>
+          <strong id="sadnessScore">--</strong>
+          <p>Signals that may read as low energy, low conviction, or emotional heaviness.</p>
+        </article>
+        <article class="score-card">
+          <span>Confusion / uncertainty cues</span>
+          <strong id="confusionScore">--</strong>
+          <p>Signals that may read as unclear thinking, hesitation, or lack of structure.</p>
+        </article>
+      </div>
+
+      <div class="coach-output">
+        <article>
+          <h3>What to fix first</h3>
+          <ul id="priorityList">
+            <li>Record your first practice run to get priorities.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>What to repeat</h3>
+          <ul id="strengthList">
+            <li>Your strongest habits will appear here.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Next rehearsal script</h3>
+          <p id="nextScript">Try a 60-second version: hook, main point, proof, closing sentence.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="guide">
+      <div class="section-heading">
+        <p class="eyebrow">Detailed presentation guide</p>
+        <h2>How to look more calm, confident, and professional when you are anxious.</h2>
+        <p>The trick is not pretending you are fearless. The trick is giving your body a job, so anxiety has less room to improvise its own tragic little performance.</p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>1. Build a stable base</h3>
+          <p>Before speaking, place both feet flat on the floor or stand with feet hip-width apart. Relax your knees. Pull your shoulders slightly back and down.</p>
+          <ul>
+            <li>Do not sway from side to side.</li>
+            <li>Keep your chest open, not collapsed over your notes.</li>
+            <li>Use one intentional step only when changing sections.</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>2. Use the 3-second opening pause</h3>
+          <p>Look at the audience, breathe in through the nose, exhale slowly, then begin. This makes you look composed even if your brain is doing cartwheels.</p>
+          <ul>
+            <li>Pause before your first sentence.</li>
+            <li>Start 15% slower than your normal nervous pace.</li>
+            <li>Make the first sentence short and memorized.</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>3. Make your hands useful</h3>
+          <p>Hands look nervous when they hide, lock, fidget, or touch your face repeatedly. Give them simple jobs: count points, show size, compare options, or rest at your midline.</p>
+          <ul>
+            <li>Use open palms when explaining.</li>
+            <li>Keep hands visible above the waist.</li>
+            <li>Avoid clasping hands for the entire speech.</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>4. Make eye contact less awkward</h3>
+          <p>Use triangle scanning: left side, center, right side. Hold each area for one phrase, not one intense hostage negotiation stare.</p>
+          <ul>
+            <li>Look at people during conclusions, not only slides.</li>
+            <li>Glance at notes, then return your eyes before speaking.</li>
+            <li>On camera, look into the lens for key sentences.</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>5. Reduce distress-like tension</h3>
+          <p>Tension often shows in raised shoulders, locked jaw, shallow breathing, fast blinking, and compressed gestures. Reset your body between sections.</p>
+          <ul>
+            <li>Drop shoulders before each slide.</li>
+            <li>Unclench your jaw during pauses.</li>
+            <li>Exhale longer than you inhale to calm your pace.</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>6. Avoid sadness or low-energy signals</h3>
+          <p>Low volume, downward gaze, still face, and collapsed posture can make your message feel less convincing even when your content is strong.</p>
+          <ul>
+            <li>Lift your chin slightly.</li>
+            <li>Smile lightly at the opening and transition moments.</li>
+            <li>Emphasize verbs and numbers to add energy.</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>7. Avoid confusion signals</h3>
+          <p>Confusion often appears when the structure is unclear: too many restarts, filler words, wandering explanations, and no clean transitions.</p>
+          <ul>
+            <li>Use signposts: first, next, the main takeaway.</li>
+            <li>Replace filler with a pause.</li>
+            <li>End each section with one clear sentence.</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>8. Sound professional without sounding fake</h3>
+          <p>Professional voice has variation: slower for important points, slightly louder for conclusions, and softer when explaining details.</p>
+          <ul>
+            <li>Underline 3 words you want to emphasize.</li>
+            <li>Pause after important numbers or claims.</li>
+            <li>End sentences downward, not like every sentence is a question.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section soft" id="practice">
+      <div class="section-heading">
+        <p class="eyebrow">Practice plan</p>
+        <h2>A 10-minute routine before any presentation.</h2>
+      </div>
+
+      <div class="timeline">
+        <article>
+          <span>Minute 0-2</span>
+          <h3>Body reset</h3>
+          <p>Stand tall, release your jaw, drop shoulders, inhale for 4, exhale for 6. Repeat five times.</p>
+        </article>
+        <article>
+          <span>Minute 2-4</span>
+          <h3>Opening sentence drill</h3>
+          <p>Practice only your first 20 seconds until it sounds natural. The opening controls the whole vibe.</p>
+        </article>
+        <article>
+          <span>Minute 4-7</span>
+          <h3>Record one full run</h3>
+          <p>Use Presence Mirror. Do not stop when you make a mistake. Recovering smoothly is part of the skill.</p>
+        </article>
+        <article>
+          <span>Minute 7-9</span>
+          <h3>Watch without judging</h3>
+          <p>Pick one body fix and one voice fix. Not ten. You are presenting, not debugging a spaceship.</p>
+        </article>
+        <article>
+          <span>Minute 9-10</span>
+          <h3>Final anchor</h3>
+          <p>Choose a physical cue: feet grounded, open hands, eyes up. Return to it whenever anxiety spikes.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Presence Mirror</strong>
+    <span>Static MVP prototype. No uploads, no server storage, no medical diagnosis.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
